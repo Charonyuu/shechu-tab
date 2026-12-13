@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>社畜新分頁</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { width: 360px; height: 560px; margin: 0; background: #fff; }
+.pp { height: 100%; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.pp-meter { background: var(--ink); border-radius: 20px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+.pp-meter .k { font-size: 13px; color: #C9CAC4; }
+.pp-meter .v { color: var(--yellow); font-size: 40px; line-height: 1; white-space: nowrap; }
+.pp-meter .v small { font-size: 20px; opacity: .7; margin-right: 8px; }
+.pp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pp-two div { border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.pp-two span { font-size: 12px; color: var(--mute); }
+.pp-two b { font-size: 22px; }
+.pp-poop { border: 1.5px solid var(--ink); border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.pp-poop .r { display: flex; justify-content: space-between; font-size: 15px; }
+.pp-poop button { height: 44px; border-radius: 999px; border: none; background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; }
+.pp-links { display: flex; justify-content: space-between; font-size: 13px; }
+.pp-links a { color: var(--ink2); }
+</style>
+</head>
+<body>
+<div class="pp">
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="8" width="22" height="14" rx="3" fill="#121212"/><rect x="9" y="4" width="10" height="5" rx="1.5" fill="#FFC93C" stroke="#121212" stroke-width="1.5"/><rect x="6" y="12" width="16" height="6" rx="1" fill="#FFC93C"/></svg>
+    <b style="font-size:15px">社畜新分頁</b>
+  </div>
+  <div class="pp-meter">
+    <div class="k" id="label">今天已經賺了</div>
+    <div class="v mono"><small>NT$</small><span id="earned">0.00</span></div>
+    <div class="k num" id="rate"></div>
+  </div>
+  <div class="pp-two">
+    <div><span>距離下班</span><b class="mono" id="off">--</b></div>
+    <div><span>下一個連假</span><b><span class="mono" id="lw" style="font-size:22px;color:var(--ink)">--</span> 天</b></div>
+  </div>
+  <button class="btn-dark" id="poop-start" type="button" style="font-size:16px">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFC93C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v3a7 7 0 0 1-14 0z"/><path d="M7 10V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><path d="M9 20h6"/></svg>
+    帶薪上廁所
+  </button>
+  <div class="pp-poop num" id="poop" hidden>
+    <div class="r"><span>廁所計時 <b class="mono" id="poop-time">00:00</b></span><b id="poop-earned">NT$ 0.00</b></div>
+    <button type="button" id="poop-stop">回座位</button>
+  </div>
+  <div style="flex:1"></div>
+  <div class="pp-links"><a href="#" id="open-tab">打開新分頁</a><a href="#" id="open-settings">設定</a></div>
+</div>
+<script src="lib/calc.js"></script>
+<script src="lib/store.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

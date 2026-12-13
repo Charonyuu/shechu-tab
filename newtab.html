@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新分頁</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="hero-bg" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <defs><pattern id="st-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#121212" stroke-opacity="0.045" stroke-width="1"/></pattern></defs>
+  <rect x="-2000" width="5440" height="900" fill="url(#st-grid)"/>
+  <path d="M-2000 812 L120 812 L120 770 L176 770 L176 790 L240 790 L240 742 L300 742 L300 812 L420 812 L420 760 L470 760 L470 720 L520 720 L520 812 L3440 812" fill="none" stroke="#121212" stroke-opacity="0.12" stroke-width="1.5"/>
+  <path d="M940 812 L940 734 L1010 734 L1010 700 L1060 700 L1060 760 L1130 760 L1130 724 L1190 724 L1190 812 M1260 812 L1260 770 L1330 770 L1330 744 L1380 744 L1380 812" fill="none" stroke="#121212" stroke-opacity="0.12" stroke-width="1.5"/>
+</svg>
+
+<header class="top" id="top">
+  <a class="brand" href="#">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="8" width="22" height="14" rx="3" fill="#121212"/><rect x="9" y="4" width="10" height="5" rx="1.5" fill="#FFC93C" stroke="#121212" stroke-width="1.5"/><rect x="6" y="12" width="16" height="6" rx="1" fill="#FFC93C"/></svg>
+    <b>社畜新分頁</b>
+    <span class="date" id="date"></span>
+  </a>
+  <div class="pill-meter mono"><span>今天已賺</span><em style="font-style:normal" id="pill">NT$ 0.00</em></div>
+  <button class="ghost-btn" id="open-settings" type="button">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3D3F3A" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+    設定
+  </button>
+</header>
+
+<section class="hero">
+  <div class="typhoon" id="typhoon" hidden>
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="#FFC93C" stroke-width="2.2" stroke-linecap="round"><path d="M26 10c-9 0-16 6-16 13 0 4 3 7 7 7"/><path d="M26 42c9 0 16-6 16-13 0-4-3-7-7-7"/><circle cx="26" cy="26" r="5"/><path d="M8 40h8M36 12h8"/></svg>
+    <div style="flex:1">
+      <div class="t1" id="typhoon-title"></div>
+      <div class="t2" id="typhoon-sub"></div>
+    </div>
+    <a href="https://www.dgpa.gov.tw/typh/daily/nds.html" target="_blank" rel="noopener">看全部縣市</a>
+  </div>
+
+  <div class="center">
+    <div class="label" id="label">今天已經賺了</div>
+    <div class="meter-wrap">
+      <div class="meter-tag">薪水跳表</div>
+      <div class="meter">
+        <div class="val mono"><small>NT$</small><span id="earned">0.00</span></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="stats num" id="stats"></div>
+    <button class="btn-dark" id="poop-start" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFC93C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v3a7 7 0 0 1-14 0z"/><path d="M7 10V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><path d="M9 20h6"/></svg>
+      帶薪上廁所
+    </button>
+    <div class="poop num" id="poop" hidden>
+      <span>廁所計時 <b class="mono" id="poop-time">00:00</b>　這趟賺了 <b id="poop-earned">NT$ 0.00</b>　≈ <span id="poop-thing"></span></span>
+      <button type="button" id="poop-stop">回座位</button>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#more">
+    下班倒數・連假請假 CP 值・午餐抽籤
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3D3F3A" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<div class="more" id="more">
+  <section class="sec">
+    <h2>倒數</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="k" id="off-k">距離下班</div>
+        <div class="mono" style="font-size:52px;line-height:1" id="off-left">--</div>
+        <div class="bar"><i id="off-bar" style="width:0"></i></div>
+        <div class="row-ends"><span id="off-start"></span><span id="off-end"></span></div>
+      </div>
+      <div class="card">
+        <div class="k">發薪日</div>
+        <div class="big"><span class="mono" id="pay-days">--</span><span>天</span></div>
+        <div class="ticks" id="pay-ticks" aria-hidden="true"></div>
+        <div class="sub" id="pay-date"></div>
+      </div>
+      <div class="card dark">
+        <div class="k">下一個連假</div>
+        <div class="big"><span class="mono" id="lw-days">--</span><span>天</span></div>
+        <div class="name" id="lw-name"></div>
+        <div class="sub" id="lw-range"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>請假 CP 值</h2><span>資料：人事行政總處辦公日曆表</span></div>
+    <div class="sec" style="gap:14px" id="plans"></div>
+    <div class="legend"><span><i class="L"></i>要請假</span><span><i class="H"></i>國定假日</span><span><i></i>週末</span></div>
+  </section>
+
+  <section class="sec">
+    <h2>午餐抽籤</h2>
+    <div class="lunch">
+      <div class="pick">
+        <svg width="120" height="120" viewBox="0 -12 120 132" aria-hidden="true">
+          <g class="wheel" id="wheel" style="transform-box:fill-box;transform-origin:50% 50%">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="#121212" stroke-width="2"/>
+            <g stroke="#121212" stroke-width="1.5"><path d="M60 6V114M6 60H114M22 22L98 98M98 22L22 98"/></g>
+            <path d="M60 60 L60 6 A54 54 0 0 1 98 22 Z" fill="#FFC93C" stroke="#121212" stroke-width="1.5"/>
+          </g>
+          <circle cx="60" cy="60" r="10" fill="#121212"/>
+          <path d="M60 12 L54 2 L66 2 Z" fill="#121212"/>
+        </svg>
+        <div>
+          <div class="k" style="font-size:15px;color:#5E605B">今天中午吃</div>
+          <div class="what" id="lunch-pick"></div>
+        </div>
+      </div>
+      <div>
+        <div class="chips" id="chips"></div>
+        <div class="actions">
+          <button class="btn-dark" id="draw" type="button">再抽一次</button>
+          <button class="ghost-btn" id="edit-lunch" type="button">編輯清單</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>薪水只存在這台電腦的瀏覽器裡，不會上傳。</span>
+    <a href="https://www.dgpa.gov.tw/typh/daily/nds.html" target="_blank" rel="noopener">停班停課查詢（人事行政總處）</a>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-labelledby="drawer-title">
+  <div class="drawer-head">
+    <h1 id="drawer-title">設定</h1>
+    <button class="icon-btn" id="close-settings" type="button" aria-label="關閉">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#121212" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <form class="drawer-body" id="form">
+    <div class="field">
+      <label for="f-salary">月薪</label>
+      <div class="money"><span>NT$</span><input id="f-salary" class="in mono" inputmode="numeric" autocomplete="off" placeholder="例如 52,000"></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="f-start">上班</label><input id="f-start" class="in" type="time" required></div>
+      <div class="field"><label for="f-end">下班</label><input id="f-end" class="in" type="time" required></div>
+      <div class="field"><label for="f-ls">午休開始</label><input id="f-ls" class="in" type="time"></div>
+      <div class="field"><label for="f-le">午休結束</label><input id="f-le" class="in" type="time"></div>
+    </div>
+    <div class="hint">午休不算薪水；每秒薪水 = 月薪 ÷（本月工作天 × 每天工時）</div>
+    <div class="grid2">
+      <div class="field"><label for="f-pay">發薪日（每月幾號）</label><input id="f-pay" class="in" type="number" min="1" max="31" required></div>
+      <div class="field"><label for="f-city">颱風假看哪個縣市</label><select id="f-city" class="in"></select></div>
+    </div>
+    <div class="field">
+      <label for="f-lunch">午餐清單（一行一個）</label>
+      <textarea id="f-lunch" class="in"></textarea>
+    </div>
+    <div class="privacy">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span>薪水只存在這台電腦的 Chrome 裡，不會上傳到任何地方。</span>
+    </div>
+  </form>
+  <div class="drawer-foot"><button class="btn-dark" id="save" type="submit" form="form">儲存</button></div>
+</aside>
+
+<script src="lib/calc.js"></script>
+<script src="lib/store.js"></script>
+<script src="newtab.js"></script>
+</body>
+</html>
