@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "社畜新分頁",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "新分頁變薪水跳表：今天已經賺了多少、下班倒數、發薪日、連假請假 CP 值、颱風假、午餐抽籤。",
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "action": { "default_popup": "popup.html", "default_title": "社畜新分頁", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "permissions": ["storage"],
-  "host_permissions": ["https://www.dgpa.gov.tw/*", "https://cdn.jsdelivr.net/*"]
+  "host_permissions": ["https://www.dgpa.gov.tw/typh/daily/*"]
 }

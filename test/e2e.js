@@ -97,6 +97,18 @@ const FAKE_TYPHOON = `<table id="Table"><tbody class="Table_Body">
   await pop.screenshot({ path: path.join(SHOTS, '5-popup.png') });
 
   assert.deepStrictEqual(errors, []);
+
+  // 6. 真的連網：host 權限只有人事總處停班停課頁；TaiwanCalendar 靠 jsDelivr 的 CORS *，不需要權限
+  await ctx.unroute('https://www.dgpa.gov.tw/**');
+  const net = await page.evaluate(async () => {
+    const ok = async (u) => { try { return (await fetch(u, { cache: 'no-store' })).ok; } catch (e) { return false; } };
+    return {
+      dgpa: await ok('https://www.dgpa.gov.tw/typh/daily/nds.html'),
+      cal: await ok('https://cdn.jsdelivr.net/gh/ruyut/TaiwanCalendar/data/2027.json'),
+      outside: await ok('https://example.com/'), // 權限外、沒 CORS：應該被擋（Chrome 的 host 權限不看路徑，所以只能測別的網域）
+    };
+  });
+  assert.deepStrictEqual(net, { dgpa: true, cal: true, outside: false });
   console.log('e2e ok', extId);
   await ctx.close();
 })().catch((e) => { console.error(e); process.exit(1); });
